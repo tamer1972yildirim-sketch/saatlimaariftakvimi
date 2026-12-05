@@ -1,0 +1,47 @@
+{
+  "id": "./index.html",
+  "name": "Saatli Maarif Takvimi",
+  "short_name": "Maarif Takvimi",
+  "description": "Geleneksel Saatli Maarif Takvimi — Hicrî ve Rûmî takvim, namaz vakitleri, canlı hava durumu, günün âyeti, vecizesi ve kültür hazinesi.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#2b2118",
+  "theme_color": "#7c1310",
+  "categories": ["lifestyle", "reference", "books", "weather"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="crimsonBg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#a81d18"/>
+      <stop offset="58%" stop-color="#7c120e"/>
+      <stop offset="100%" stop-color="#470806"/>
+    </radialGradient>
+    <linearGradient id="goldFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5dfb0"/>
+      <stop offset="35%" stop-color="#c99e52"/>
+      <stop offset="70%" stop-color="#ebd096"/>
+      <stop offset="100%" stop-color="#99712d"/>
+    </linearGradient>
+    <radialGradient id="creamDial" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="75%" stop-color="#f3e6c8"/>
+      <stop offset="100%" stop-color="#dec79b"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1f0302" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Koyu Bordo Zemin -->
+  <rect x="0" y="0" width="512" height="512" rx="96" ry="96" fill="url(#crimsonBg)"/>
+
+  <!-- Dış Altın & Krem Çift Çerçeve -->
+  <rect x="26" y="26" width="460" height="460" rx="74" ry="74" fill="none" stroke="url(#goldFrame)" stroke-width="10"/>
+  <rect x="42" y="42" width="428" height="428" rx="62" ry="62" fill="none" stroke="#f5e7c6" stroke-width="2.5" stroke-opacity="0.75"/>
+
+  <!-- Köşe Geleneksel Rûmî / Yıldız Süslemeleri -->
+  <g fill="#ebd096" opacity="0.85">
+    <polygon points="74,62 78,72 88,76 78,80 74,90 70,80 60,76 70,72"/>
+    <polygon points="438,62 442,72 452,76 442,80 438,90 434,80 424,76 434,72"/>
+    <polygon points="74,422 78,432 88,436 78,440 74,450 70,440 60,436 70,432"/>
+    <polygon points="438,422 442,432 452,436 442,440 438,450 434,440 424,436 434,432"/>
+  </g>
+
+  <!-- Üst Takvim Yaprağı Şeridi -->
+  <rect x="116" y="64" width="280" height="42" rx="8" fill="#f3e6c8" stroke="url(#goldFrame)" stroke-width="3" filter="url(#dropShadow)"/>
+  <text x="256" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="bold" fill="#7c120e" text-anchor="middle" letter-spacing="3">SAATLİ TAKVİM</text>
+
+  <!-- Ortadaki Klasik Duvar Saati -->
+  <g filter="url(#dropShadow)">
+    <!-- Altın Saat Kasası -->
+    <circle cx="256" cy="248" r="122" fill="url(#goldFrame)"/>
+    <circle cx="256" cy="248" r="111" fill="url(#creamDial)" stroke="#2b1e16" stroke-width="3"/>
+    <circle cx="256" cy="248" r="102" fill="none" stroke="#a81d18" stroke-width="2" stroke-dasharray="6 4"/>
+
+    <!-- Kadran İçi Cami Kubbesi Silüeti -->
+    <g fill="#a81d18" opacity="0.15">
+      <path d="M202 292 Q256 232 310 292 Z"/>
+      <rect x="192" y="226" width="6" height="66"/>
+      <polygon points="195,212 190,226 200,226"/>
+      <rect x="314" y="226" width="6" height="66"/>
+      <polygon points="317,212 312,226 322,226"/>
+    </g>
+
+    <!-- Saat İndeks Çizgileri -->
+    <g stroke="#1e1916" stroke-linecap="round">
+      <line x1="256" y1="146" x2="256" y2="158" stroke-width="4"/>
+      <line x1="358" y1="248" x2="346" y2="248" stroke-width="4"/>
+      <line x1="256" y1="350" x2="256" y2="338" stroke-width="4"/>
+      <line x1="154" y1="248" x2="166" y2="248" stroke-width="4"/>
+      <!-- Ara saatler -->
+      <line x1="307" y1="159.7" x2="301" y2="170" stroke-width="2.5"/>
+      <line x1="344.3" y1="197" x2="334" y2="203" stroke-width="2.5"/>
+      <line x1="344.3" y1="299" x2="334" y2="293" stroke-width="2.5"/>
+      <line x1="307" y1="336.3" x2="301" y2="326" stroke-width="2.5"/>
+      <line x1="205" y1="336.3" x2="211" y2="326" stroke-width="2.5"/>
+      <line x1="167.7" y1="299" x2="178" y2="293" stroke-width="2.5"/>
+      <line x1="167.7" y1="197" x2="178" y2="203" stroke-width="2.5"/>
+      <line x1="205" y1="159.7" x2="211" y2="170" stroke-width="2.5"/>
+    </g>
+
+    <!-- Saat Rakamları (12, 3, 6, 9) -->
+    <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="22" fill="#1e1916" text-anchor="middle">
+      <text x="256" y="180">12</text>
+      <text x="333" y="256">3</text>
+      <text x="256" y="330">6</text>
+      <text x="179" y="256">9</text>
+    </g>
+
+    <!-- Kadran İçi Yazı -->
+    <text x="256" y="214" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="bold" fill="#a81d18" text-anchor="middle" letter-spacing="2">MAARİF</text>
+
+    <!-- Akrep (10 yönü), Yelkovan (2 yönü) ve Saniye (7 yönü) -->
+    <line x1="256" y1="248" x2="208" y2="218" stroke="#1e1916" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="256" y1="248" x2="316" y2="206" stroke="#1e1916" stroke-width="5" stroke-linecap="round"/>
+    <line x1="265" y1="234" x2="216" y2="312" stroke="#b51d18" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="256" cy="248" r="8" fill="#b51d18" stroke="#f5dfb0" stroke-width="2.5"/>
+  </g>
+
+  <!-- Alt Krem Kurdele / MAARİF Kitabesi -->
+  <g filter="url(#dropShadow)">
+    <rect x="92" y="390" width="328" height="58" rx="12" fill="#f3e6c8" stroke="url(#goldFrame)" stroke-width="4"/>
+    <rect x="98" y="396" width="316" height="46" rx="8" fill="none" stroke="#7c120e" stroke-width="1.5"/>
+    <text x="256" y="428" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="bold" fill="#7c120e" text-anchor="middle" letter-spacing="5">MAARİF</text>
+  </g>
+</svg>

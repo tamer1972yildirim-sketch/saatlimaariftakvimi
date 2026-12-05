@@ -2,8 +2,28 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saatli Maarif Takvimi | Tamer Yıldırım</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Saatli Maarif Takvimi</title>
+  <meta name="description" content="Geleneksel Saatli Maarif Takvimi — Hicrî ve Rûmî takvim, namaz vakitleri, canlı hava durumu, günün âyeti, vecizesi ve kültür hazinesi." />
+
+  <!-- PWA: iOS (Safari) & Android (Chrome) Ana Ekran ve Tam Ekran Meta Etiketleri -->
+  <meta name="theme-color" content="#7c1310" />
+  <meta name="background-color" content="#2b2118" />
+  <meta name="application-name" content="Maarif Takvimi" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Maarif Takvimi" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Uygulama Simgeleri (iOS Apple Touch Icon, Android PNG & Vektörel SVG) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" id="appleTouchIconLink" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" id="svgFaviconLink" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="manifest.json" id="webManifestLink" />
   <!-- Nostaljik Tipografi için Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,11 +58,27 @@
       color: var(--ink-black);
       font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 12px 50px;
+      padding:
+        max(20px, calc(env(safe-area-inset-top, 0px) + 12px))
+        max(12px, env(safe-area-inset-right, 0px))
+        max(50px, calc(env(safe-area-inset-bottom, 0px) + 24px))
+        max(12px, env(safe-area-inset-left, 0px));
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media all and (display-mode: standalone) {
+      body {
+        overscroll-behavior-y: none;
+        user-select: none;
+      }
+      .calendar-sheet {
+        user-select: text;
+      }
     }
 
     /* Üst Kontrol Çubuğu (Tarih Seçici, İleri/Geri, Şehir, Yaprak Kopar) */
@@ -97,6 +133,19 @@
     .btn-nostalgic:active {
       transform: translateY(1px);
       border-bottom-width: 1px;
+    }
+
+    .btn-install-pwa {
+      display: none;
+      background: linear-gradient(180deg, #9e1b16 0%, #6e100d 100%);
+      color: #f7e6c4;
+      border: 1px solid #c9a35e;
+      border-bottom: 3px solid #450806;
+    }
+
+    .btn-install-pwa:hover {
+      background: linear-gradient(180deg, #b5211b 0%, #821410 100%);
+      color: #fffdf7;
     }
 
     .input-nostalgic {
@@ -397,7 +446,7 @@
       color: var(--ink-black);
     }
 
-    /* Orta Vitrin */
+    /* Orta Vitrin: Sol Sütun (Halk Takvimi & Güneş/Burç) - Orta (Saat & Büyük Gün Rakamı) - Sağ Sütun (Hicri/Rumi/Kasım-Hızır Detay) */
     .centerpiece-grid {
       display: grid;
       grid-template-columns: 1fr 1.35fr 1fr;
@@ -490,6 +539,7 @@
       margin-bottom: 6px;
     }
 
+    /* Ortadaki Geleneksel Saat Çizimi */
     .clock-illustration-wrap {
       position: relative;
       width: 148px;
@@ -689,7 +739,7 @@
       background: var(--paper-bg);
     }
 
-    /* Kültür ve Edebiyat 3'lü Grid */
+    /* Kültür ve Edebiyat 3'lü Grid (Osmanlıca Lügatçe, Günün Deyimi, Mani & Bilmece) */
     .cultural-grid-top {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -754,7 +804,7 @@
       color: #fff;
     }
 
-    /* Alt 2'li Grid */
+    /* Alt 2'li Grid: Günün Fıkrası & Pratik Bilgiler */
     .cultural-grid-middle {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -768,7 +818,7 @@
       text-align: justify;
     }
 
-    /* En Alt Kuşak */
+    /* En Alt Kuşak: Günün Menüsü (Yemeği) & Çocuğunuza İsim Önerileri */
     .bottom-strip-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -829,30 +879,6 @@
       color: var(--ink-muted);
     }
 
-    /* Geliştirici Künye Kartı (Nostaljik Maarif Tertibi) */
-    .developer-colophon {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border: 1px solid rgba(181, 29, 24, 0.45);
-      background: rgba(181, 29, 24, 0.06);
-      text-align: center;
-    }
-
-    .developer-colophon-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--maarif-red-dark);
-      letter-spacing: 0.6px;
-    }
-
-    .developer-colophon-sub {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-      font-style: italic;
-    }
-
     /* Mobil Uyumluluk */
     @media (max-width: 760px) {
       .weather-layout {
@@ -898,11 +924,6 @@
       .control-bar {
         justify-content: center;
       }
-      .sheet-footer {
-        flex-direction: column;
-        gap: 4px;
-        text-align: center;
-      }
     }
   </style>
 </head>
@@ -937,6 +958,9 @@
         <option value="erzurum">Erzurum</option>
         <option value="diyarbakir">Diyarbakır</option>
       </select>
+      <button type="button" class="btn-nostalgic btn-install-pwa" id="btnInstallApp" title="Ana Ekrana Uygulama Olarak Ekle">
+        &#128241; Uygulamayı Yükle
+      </button>
     </div>
   </header>
 
@@ -981,7 +1005,7 @@
             </div>
           </div>
 
-          <!-- NOSTALJİK HAVA DURUMU MODÜLÜ -->
+          <!-- NOSTALJİK HAVA DURUMU MODÜLÜ ('Gök & Halk Takvimi' öncesinde) -->
           <section class="weather-module" aria-label="Hava Tahmini">
             <div class="weather-module-header">
               <span id="weatherBoxCityTitle">HAVA TAHMİNİ • İZMİR</span>
@@ -1020,7 +1044,7 @@
             </div>
           </section>
 
-          <!-- ORTA VİTRİN -->
+          <!-- ORTA VİTRİN: Sol (Halk Takvimi & Astronomi) - Orta (Saat & Gün Rakamı) - Sağ (Takvim & Mevsim Bilgileri) -->
           <div class="centerpiece-grid" style="margin-top: 12px;">
             <!-- Sol Sütun -->
             <div class="side-panel">
@@ -1038,16 +1062,19 @@
               </div>
             </div>
 
-            <!-- Orta Sütun -->
+            <!-- Orta Sütun: Ay Adı + Geleneksel Saat Çizimi + Büyük Gün Rakamı + Gün Adı -->
             <div class="center-hero">
               <div class="month-banner" id="monthBanner">EKİM 2026</div>
 
+              <!-- Geleneksel Maarif Gravürlü ve Canlı Akrep/Yelkovanlı Saat Çizimi -->
               <div class="clock-illustration-wrap" title="Canlı Sistem Saati">
                 <svg class="clock-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Dış Güneş Şuaları / Nostaljik Rozet Çerçeve -->
                   <circle cx="100" cy="100" r="94" fill="#f7eed7" stroke="#1e1916" stroke-width="3"/>
                   <circle cx="100" cy="100" r="88" fill="none" stroke="#b51d18" stroke-width="1.5" stroke-dasharray="4 2"/>
                   <circle cx="100" cy="100" r="82" fill="#fbf5e6" stroke="#1e1916" stroke-width="2"/>
 
+                  <!-- Kadran İçi Geleneksel Silüet (Cami Kubbesi, Minare ve Güneş Şuaları) -->
                   <g opacity="0.16" fill="#b51d18">
                     <path d="M55 135 Q100 85 145 135 Z" />
                     <rect x="46" y="78" width="5" height="57" />
@@ -1056,11 +1083,13 @@
                     <polygon points="151.5,66 147,78 156,78" />
                   </g>
 
+                  <!-- Dakika Çizgileri ve Saat Rakamları -->
                   <g stroke="#1e1916">
                     <line x1="100" y1="20" x2="100" y2="27" stroke-width="2.5"/>
                     <line x1="180" y1="100" x2="173" y2="100" stroke-width="2.5"/>
                     <line x1="100" y1="180" x2="100" y2="173" stroke-width="2.5"/>
                     <line x1="20" y1="100" x2="27" y2="100" stroke-width="2.5"/>
+                    <!-- Ara saat işaretleri -->
                     <line x1="140" y1="30.7" x2="136.5" y2="36.8" stroke-width="1.8"/>
                     <line x1="169.3" y1="60" x2="163.2" y2="63.5" stroke-width="1.8"/>
                     <line x1="169.3" y1="140" x2="163.2" y2="136.5" stroke-width="1.8"/>
@@ -1071,6 +1100,7 @@
                     <line x1="60" y1="30.7" x2="63.5" y2="36.8" stroke-width="1.8"/>
                   </g>
 
+                  <!-- Klasik Romen / Saat Rakamları -->
                   <g font-family="Playfair Display, serif" font-weight="800" font-size="14" fill="#1e1916" text-anchor="middle">
                     <text x="100" y="41">12</text>
                     <text x="131" y="49">1</text>
@@ -1089,6 +1119,7 @@
                   <text x="100" y="74" font-family="EB Garamond, serif" font-size="9.5" font-weight="700" fill="#b51d18" text-anchor="middle" letter-spacing="1">MAARİF</text>
                   <text x="100" y="132" font-family="EB Garamond, serif" font-size="8.5" font-weight="700" fill="#4a4039" text-anchor="middle" id="digitalClockText">12:00</text>
 
+                  <!-- Akrep, Yelkovan ve Saniye İbresi -->
                   <line id="hourHand" x1="100" y1="100" x2="100" y2="56" stroke="#1e1916" stroke-width="4.5" stroke-linecap="round" />
                   <line id="minuteHand" x1="100" y1="100" x2="100" y2="38" stroke="#1e1916" stroke-width="3" stroke-linecap="round" />
                   <line id="secondHand" x1="100" y1="110" x2="100" y2="34" stroke="#b51d18" stroke-width="1.5" stroke-linecap="round" />
@@ -1151,7 +1182,7 @@
             </div>
           </section>
 
-          <!-- GÜNÜN AYETİ VE GÜNÜN SÖZÜ -->
+          <!-- GÜNÜN AYETİ VE GÜNÜN SÖZÜ (VECİZE) -->
           <div class="quote-verse-strip">
             <div class="ornate-box">
               <div class="ornate-box-title">
@@ -1186,8 +1217,9 @@
             <span>Yaprağın Arka Yüzü • Kültür, Lügat, Mizah ve Ev İdaresi</span>
           </div>
 
-          <!-- 3'lü Kültür Kuşağı -->
+          <!-- 3'lü Kültür Kuşağı: Osmanlıca Kelime | Günün Deyimi | Mani ve Bilmece -->
           <div class="cultural-grid-top">
+            <!-- Osmanlıca Kelime -->
             <div class="ornate-box">
               <div class="ornate-box-title">
                 <span>Osmanlıca Lügatçe</span>
@@ -1198,6 +1230,7 @@
               <p style="font-size:0.93rem; text-align:center; line-height:1.4;" id="ottomanMeaning"></p>
             </div>
 
+            <!-- Günün Deyimi -->
             <div class="ornate-box">
               <div class="ornate-box-title">
                 <span>Günün Deyimi</span>
@@ -1207,6 +1240,7 @@
               <p style="font-size:0.94rem; line-height:1.45;" id="idiomMeaning"></p>
             </div>
 
+            <!-- Günün Manisi & Bilmecesi -->
             <div class="ornate-box">
               <div class="ornate-box-title">
                 <span>Günün Manisi &amp; Bilmecesi</span>
@@ -1221,7 +1255,7 @@
             </div>
           </div>
 
-          <!-- Orta 2'li -->
+          <!-- Orta 2'li: Günün Fıkrası ve Pratik Bilgi -->
           <div class="cultural-grid-middle">
             <div class="ornate-box">
               <div class="ornate-box-title">
@@ -1241,7 +1275,7 @@
             </div>
           </div>
 
-          <!-- Alt 2'li -->
+          <!-- Alt 2'li: Günün Yemeği (Menüsü) & Çocuğunuza İsim Önerileri -->
           <div class="bottom-strip-grid">
             <div class="ornate-box">
               <div class="ornate-box-title">
@@ -1276,12 +1310,6 @@
             <span id="footerSerialNo">Yaprak No: 2026 / 303</span>
             <span>"Vakit nakittir, geçen gün geri gelmez."</span>
           </footer>
-
-          <!-- Geliştirici Künyesi -->
-          <div class="developer-colophon">
-            <div class="developer-colophon-title">&#10022; Tasarım &amp; Dijital Tertip: Tamer Yıldırım &#10022;</div>
-            <div class="developer-colophon-sub">Dijital Saatli Maarif Takvimi • İzmir &copy; 2026</div>
-          </div>
         </div>
       </article>
     </div>
@@ -1312,6 +1340,7 @@
       "Ramazan", "Şevval", "Zilkade", "Zilhicce"
     ];
 
+    // Türkiye Şehir Koordinatları (Astronomik Namaz Vakti Hesabı İçin)
     const CITIES = {
       istanbul:   { name: "İstanbul",   lat: 41.0082, lon: 28.9784, qibla: "11:52" },
       ankara:     { name: "Ankara",     lat: 39.9334, lon: 32.8597, qibla: "11:39" },
@@ -1325,6 +1354,7 @@
       diyarbakir: { name: "Diyarbakır", lat: 37.9144, lon: 40.2306, qibla: "11:10" }
     };
 
+    // 1. GÜNÜN AYETLERİ HAVUZU
     const VERSES = [
       { text: "Şüphesiz güçlükle beraber bir kolaylık vardır. Gerçekten, güçlükle beraber bir kolaylık vardır.", source: "İnşirâh Sûresi, 5-6. Âyetler" },
       { text: "Allah, hiç kimseye gücünün yeteceğinden başka yük yüklemez.", source: "Bakara Sûresi, 286. Âyet" },
@@ -1344,6 +1374,7 @@
       { text: "Göklerin ve yerin yaratılışında, gece ile gündüzün birbiri ardınca gelişinde akıl sahipleri için ibretler vardır.", source: "Âl-i İmrân Sûresi, 190. Âyet" }
     ];
 
+    // 2. GÜNÜN SÖZÜ (VECİZELER) HAVUZU
     const QUOTES = [
       { text: "Hayatta en hakiki mürşit ilimdir, fendir.", author: "Gazi Mustafa Kemal Atatürk" },
       { text: "Cömertlik ve yardım etmede akarsu gibi ol; şefkat ve merhamette güneş gibi ol.", author: "Hz. Mevlânâ Celâleddîn-i Rûmî" },
@@ -1363,6 +1394,7 @@
       { text: "Tatlı dil yılanı deliğinden çıkarır, kötü söz insanı dinden çıkarır.", author: "Atalar Sözü" }
     ];
 
+    // 3. HALK TAKVİMİ MEVSİMSEL TAKVİM TABLOSU (Ay ve Güne göre eşleşir)
     const FOLK_CALENDAR_EVENTS = [
       { startM: 1, startD: 1, endM: 1, endD: 15, note: "Zemheri (erbain) soğuklarının hüküm sürdüğü, gecelerin yavaş yavaş kısalmaya başladığı günler." },
       { startM: 1, startD: 16, endM: 1, endD: 31, note: "Zemheri sonu ve Hamsin (elli günlük kış) başlangıcı; şiddetli kış rüzgârları." },
@@ -1391,6 +1423,7 @@
       { startM: 12, startD: 21, endM: 12, endD: 31, note: "Şeb-i Yeldâ (Yılın en uzun gecesi - 21 Aralık) ve Erbain (Zemheri) başlangıcı." }
     ];
 
+    // 4. OSMANLICA KELİMELER (LÜGATÇE)
     const OTTOMAN_WORDS = [
       { script: "مروّت", word: "Mürüvvet", meaning: "İyilikseverlik, cömertlik, mertlik; aile içinde evlatların güzel günlerini görme sevinci." },
       { script: "استغنا", word: "İstiğnâ", meaning: "Eldekiyle yetinip tok gözlü olma, kimseye minnet etmeme, gönül zenginliği." },
@@ -1410,6 +1443,7 @@
       { script: "تبسّم", word: "Tebessüm", meaning: "Sessiz ve zarif gülümseyiş; müminin kardeşine sadakası sayılan güler yüz." }
     ];
 
+    // 5. GÜNÜN DEYİMİ VE ANLAMI
     const IDIOMS = [
       { title: "İnce Eleyip Sık Dokumak", meaning: "Bir işi bütün ayrıntılarıyla araştırmak, en küçük noktasını bile ihmal etmeden titizlikle incelemek." },
       { title: "Çam Sakızı Çoban Armağanı", meaning: "Verilen hediyenin maddi değerinin küçük, fakat gönülden kopup gelen samimiyetinin büyük olduğunu anlatmak için söylenir." },
@@ -1425,6 +1459,7 @@
       { title: "Pabucu Dama Atılmak", meaning: "Daha yeni veya daha çok ilgi gören birinin gelmesiyle eski değerini ve itibarını yitirmek." }
     ];
 
+    // 6. GÜNÜN MANİLERİ
     const MANIS = [
       "Bahçelerde mor meni,\nVerem ettin sen beni,\nYa sen İslâm'a gel,\nYa ben seveyim seni.",
       "Kahve piştiği yerde,\nPişip taştığı yerde,\nGüzel çirkin aranmaz,\nGönül düştüğü yerde.",
@@ -1438,6 +1473,7 @@
       "Dağlar başı dumanlı,\nKışın hali yamanlı,\nİyilik yap denize at,\nMevlâ bilir zamanlı."
     ];
 
+    // 7. GÜNÜN BİLMECELERİ
     const RIDDLES = [
       { q: "Ben giderim o gider, arkamdan tıkır tıkır eder.", a: "Baston" },
       { q: "Bir küçük fıçıcık, içi dolu turşucuk.", a: "Limon" },
@@ -1453,6 +1489,7 @@
       { q: "Akşam ektim nohudu, sabah baktım yok idi.", a: "Yıldızlar" }
     ];
 
+    // 8. GÜNÜN FIKRALARI (TEBESSÜM KÖŞESİ)
     const JOKES = [
       {
         title: "Nasreddin Hoca • Kazan Doğurdu",
@@ -1471,7 +1508,7 @@
         text: "Hoca bir gün bahçedeki ağaca çıkıp oturduğu dalı baltayla kesmeye koyulur. Yoldan geçen bir yolcu seslenir: 'Aman Hoca Efendi, ne yapıyorsun? Oturduğun dalı kesiyorsun, şimdi düşeceksin!' Hoca adama aldırmaz, kesmeye devam eder. Az sonra dal kırılır ve Hoca pat diye yere düşer. Hemen kalkıp yolcunun peşinden koşar, yakasına yapışır: 'Bre adam, düşeceğimi bildin, öyleyse ne zaman öleceğimi de bilirsin, çabuk söyle!'"
       },
       {
-        title: "Nasreddin Hoca • Kürkün İtibarı",
+        title: "İncili Çavuş • Kürkün İtibarı",
         text: "Nasreddin Hoca bir düğün evine gündelik eski kıyafetleriyle gider, kimse yüzüne bakmaz. Hoca eve dönüp en gösterişli kürkünü giyer, tekrar düğün evine gelir. Bu kez başköşeye oturtulur, önüne en âlâ yemekler dizilir. Hoca kürkünün yenini çorba kâsesine uzatıp 'Ye kürküm ye!' der. Ev sahipleri şaşırınca Hoca: 'İkram bana değil kürkümedir, öyleyse yemeği de o yesin!' der."
       },
       {
@@ -1484,6 +1521,7 @@
       }
     ];
 
+    // 9. FAYDALI VE PRATİK BİLGİLER HAVUZU
     const PRACTICAL_TIPS = [
       { title: "Bakır Kapların Parlatılması", text: "Kararmış bakır cezve ve sahanlarınızı yarım limon ve bir tutam kaya tuzu ile ovup ılık suyla durularsanız ilk günkü parlaklığına kavuşur." },
       { title: "Bayat Ekmekleri Değerlendirme", text: "Bayatlamaya yüz tutmuş ekmeklerin üzerine hafifçe su serpip fırında 5 dakika ısıtırsanız taze fırından çıkmış gibi yumuşar; dilimleyip kurutarak ev yapımı galeta unu da yapabilirsiniz." },
@@ -1495,6 +1533,7 @@
       { title: "Yünlü Giysilerin Korunması", text: "Mevsim sonunda kaldırılan yün kazak ve battaniyelerin arasına lavanta kesesi veya sedir ağacı parçaları yerleştirmek güvelere karşı en doğal korumadır." }
     ];
 
+    // 10. GÜNÜN YEMEĞİ (MENÜSÜ) HAVUZU
     const DAILY_MENUS = [
       { items: ["Ezogelin Çorbası", "Hünkârbeğendi", "Mevsim Salatası", "Şekerpare"], tip: "Beğendi hazırlarken közlenmiş patlıcanları sütle ağır ağır pişirip muskat cevizi rendesi eklerseniz lezzeti katlanır." },
       { items: ["Mercimek Çorbası", "İslim Kebabı", "Şehriyeli Pirinç Pilavı", "Sütlaç"], tip: "Fırın sütlacın üzerinin nar gibi kızarması için fırının en üst rafında sadece üst ızgarayı çalıştırarak pişirin." },
@@ -1505,17 +1544,19 @@
       { items: ["Tutmaç Çorbası", "Zeytinyağlı Yaprak Sarma", "Kuzu Tandır", "Güllaç"], tip: "Zeytinyağlı sarmaları pişirdikten sonra tencerenin kapağını açmadan kendi buharında soğutursanız kararmaz." }
     ];
 
+    // 11. İSİM ÖNERİLERİ HAVUZU
     const NAME_SUGGESTIONS = [
       { girl: "Zülâl", girlM: "Saf, berrak, hafif ve tatlı su.", boy: "Kerem", boyM: "Cömertlik, asalet, eli açıklık." },
       { girl: "Mihrimah", girlM: "Güneş ve ay; aydınlık yüzlü.", boy: "Selim", boyM: "Doğru, kusursuz, kalbi temiz kimse." },
       { girl: "Feride", girlM: "Eşi benzeri olmayan, tek ve kıymetli inci.", boy: "Sinan", boyM: "Mızrak ucu; keskin zekâlı ve dirayetli." },
       { girl: "Nihan", girlM: "Gizli, saklı, sır olarak korunan.", boy: "Alparslan", boyM: "Yiğit, cesur ve heybetli aslan." },
-      { girl: "Güzin", girlM: "Seçilmiş, beğenilmiş, seçkin.", boy: "Tarık", boyM: "Sabah yıldızı, karanlığı aydınlatan yol." },
+      { girl: "Güzin", girlM: "Seçilmiş, beğenilmiş, seçkin.", boy: "Tarik", boyM: "Sabah yıldızı, karanlığı aydınlatan yol." },
       { girl: "Leman", girlM: "Parıltı, ışıltı, göz kamaştıran parlaklık.", boy: "İhsan", boyM: "İyilik etme, bağışlama, güzellik." },
       { girl: "Hüma", girlM: "Devlet kuşu, mutluluk ve talih simgesi.", boy: "Orhan", boyM: "Şehrin hâkimi, adaletli yönetici." },
       { girl: "Dilruba", girlM: "Gönül çelen, kalpleri kendine bağlayan.", boy: "Kemal", boyM: "Olgunluk, bilgi ve fazilet tamlığı." }
     ];
 
+    // 12. TARİHTE BUGÜN (Özel Günler + Genel Günlük Tarih Havuzu)
     const SPECIAL_HISTORY_BY_MMDD = {
       "10-29": [
         { year: "1923", event: "Türkiye Büyük Millet Meclisi'nde Cumhuriyet ilan edildi ve Gazi Mustafa Kemal Atatürk ilk Cumhurbaşkanı seçildi." },
@@ -1585,6 +1626,7 @@
      * YARDIMCI HESAPLAMA FONKSİYONLARI
      *************************************************************************/
 
+    // Yılın kaçıncı günü (1 - 366)
     function getDayOfYear(date) {
       const start = new Date(date.getFullYear(), 0, 0);
       const diff = (date - start) + ((start.getTimezoneOffset() - date.getTimezoneOffset()) * 60 * 1000);
@@ -1595,6 +1637,7 @@
       return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
     }
 
+    // Tarihten deterministik tohum (seed) üretimi - her gün benzersiz kombinasyon
     function getSeedForDate(date) {
       const y = date.getFullYear();
       const m = date.getMonth() + 1;
@@ -1602,7 +1645,9 @@
       return (y * 372) + (m * 31) + d;
     }
 
+    // Hicri Tarih Hesaplama (Kuwaiti / Diyanet uyumlu Jülyen Gün algoritması)
     function getHijriDate(date) {
+      // Tarayıcı Intl islamic-umalqura desteğini dene, yoksa matematiksel hesapla
       try {
         const parts = new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura', {
           day: 'numeric',
@@ -1615,8 +1660,9 @@
         if (!isNaN(day) && !isNaN(month) && !isNaN(year) && month >= 1 && month <= 12) {
           return `${day} ${HIJRI_MONTHS_TR[month - 1]} ${year}`;
         }
-      } catch (e) {}
+      } catch (e) { /* Fallback to algorithmic */ }
 
+      // Matematiksel Hicri Hesap (Yedek)
       const jd = Math.floor((date.getTime() / 86400000) + 2440587.5);
       let l = jd - 1948440 + 10632;
       const n = Math.floor((l - 1) / 10631);
@@ -1631,6 +1677,7 @@
       return `${d} ${HIJRI_MONTHS_TR[(m - 1) % 12]} ${y}`;
     }
 
+    // Rumi Tarih Hesaplama (Miladi tarihten 13 gün geri, yıl - 584)
     function getRumiDate(date) {
       const rumiObj = new Date(date.getFullYear(), date.getMonth(), date.getDate() - 13);
       const rDay = rumiObj.getDate();
@@ -1639,10 +1686,11 @@
       return `${rDay} ${rMonth} ${rYear}`;
     }
 
+    // Hızır ve Kasım Günleri Hesabı (6 Mayıs = Hızır 1, 8 Kasım = Kasım 1)
     function getHizirKasimStatus(date) {
       const year = date.getFullYear();
-      const hizirStart = new Date(year, 4, 6);
-      const kasimStart = new Date(year, 10, 8);
+      const hizirStart = new Date(year, 4, 6); // 6 Mayıs
+      const kasimStart = new Date(year, 10, 8); // 8 Kasım
 
       const currentMid = new Date(year, date.getMonth(), date.getDate());
       if (currentMid >= hizirStart && currentMid < kasimStart) {
@@ -1658,6 +1706,7 @@
       }
     }
 
+    // Güneş Burcu Hesabı
     function getZodiacSign(month, day) {
       if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "Kova";
       if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return "Balık";
@@ -1673,6 +1722,7 @@
       return "Oğlak";
     }
 
+    // Ayın Evresi Hesabı (29.53 günlük sinodik döngü)
     function getMoonPhaseName(date) {
       const refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
       const currentUTC = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12, 0, 0);
@@ -1688,14 +1738,17 @@
       return "Eski Hilâl";
     }
 
+    // Astronomik Namaz Vakitleri Hesabı (Güneş deklinasyonu + Zaman denklemi + Enlem/Boylam)
     function calculatePrayerTimes(date, cityKey) {
       const city = CITIES[cityKey] || CITIES.istanbul;
       const doy = getDayOfYear(date);
       const rad = Math.PI / 180;
       const deg = 180 / Math.PI;
 
+      // Gama açısı (radyan)
       const gamma = ((2 * Math.PI) / 365) * (doy - 1);
 
+      // Zaman Denklemi (dakika) ve Güneş Deklinasyonu (radyan)
       const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
         - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
       const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma)
@@ -1704,6 +1757,7 @@
 
       const latRad = city.lat * rad;
 
+      // Saat açısı fonksiyonu (ufuk altı açı derece cinsinden)
       function getHourAngleHours(angleDeg) {
         const z = (90 + angleDeg) * rad;
         const cosH = (Math.cos(z) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
@@ -1711,6 +1765,7 @@
         return (Math.acos(clamped) * deg) / 15;
       }
 
+      // Türkiye sabit saat dilimi UTC+3
       const tz = 3;
       const dhuhrHours = 12 + tz - (city.lon / 15) - (eqTime / 60);
 
@@ -1718,11 +1773,13 @@
       const imsakAngleH = getHourAngleHours(18.0);
       const yatsiAngleH = getHourAngleHours(17.0);
 
+      // İkindi (Asr-ı Evvel: gölge boyu = 1 + tan(|lat - decl|))
       const shadowFactor = 1 + Math.tan(Math.abs(latRad - decl));
       const asrAlt = Math.atan(1 / shadowFactor);
       const cosAsr = (Math.sin(asrAlt) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
       const ikindiH = (Math.acos(Math.max(-0.99, Math.min(0.99, cosAsr))) * deg) / 15;
 
+      // Diyanet temkin payları (dakika)
       const imsak = dhuhrHours - imsakAngleH - (2 / 60);
       const gunes = dhuhrHours - sunAngleH - (6 / 60);
       const ogle = dhuhrHours + (5 / 60);
@@ -1753,6 +1810,7 @@
       };
     }
 
+    // Halk Takvimi Notunu Bulma
     function getFolkNoteForDate(month, day) {
       const mVal = month * 100 + day;
       for (const item of FOLK_CALENDAR_EVENTS) {
@@ -1765,6 +1823,7 @@
       return "Mevsim rüzgârlarının esip toprağın bereketlendiği günler.";
     }
 
+    // Aya Göre Mevsimsel Atasözü
     const MONTHLY_PROVERBS = [
       "Ocak ayında dizleri, Şubat ayında gözleri koru.",
       "Şubat'ın arpası, Mart'ın sıpası makbuldür.",
@@ -1781,42 +1840,64 @@
     ];
 
     /*************************************************************************
-     * HAVA DURUMU SİSTEMİ
+     * HAVA DURUMU SİSTEMİ (Open-Meteo Canlı API & Rasathane-i Âmire Modülü)
      *************************************************************************/
+    // WMO Hava Durumu Kodları Çeviricisi
     function getWmoWeatherInfo(wmoCode) {
       switch (wmoCode) {
-        case 0: return { desc: "Açık ve Güneşli", icon: "☀️" };
-        case 1: return { desc: "Çoğunlukla Açık", icon: "🌤️" };
-        case 2: return { desc: "Parçalı Bulutlu", icon: "⛅" };
-        case 3: return { desc: "Kapalı ve Bulutlu", icon: "☁️" };
+        case 0:
+          return { desc: "Açık ve Güneşli", icon: "☀️" };
+        case 1:
+          return { desc: "Çoğunlukla Açık", icon: "🌤️" };
+        case 2:
+          return { desc: "Parçalı Bulutlu", icon: "⛅" };
+        case 3:
+          return { desc: "Kapalı ve Bulutlu", icon: "☁️" };
         case 45:
-        case 48: return { desc: "Sisli ve Puslu", icon: "🌫️" };
+        case 48:
+          return { desc: "Sisli ve Puslu", icon: "🌫️" };
         case 51:
         case 53:
-        case 55: return { desc: "Hafif Çisenti", icon: "🌦️" };
+        case 55:
+          return { desc: "Hafif Çisenti", icon: "🌦️" };
         case 56:
-        case 57: return { desc: "Dondurucu Çisenti", icon: "🌧️" };
-        case 61: return { desc: "Hafif Yağmurlu", icon: "🌦️" };
-        case 63: return { desc: "Yağmurlu", icon: "🌧️" };
-        case 65: return { desc: "Kuvvetli Sağanak", icon: "🌧️" };
+        case 57:
+          return { desc: "Dondurucu Çisenti", icon: "🌧️" };
+        case 61:
+          return { desc: "Hafif Yağmurlu", icon: "🌦️" };
+        case 63:
+          return { desc: "Yağmurlu", icon: "🌧️" };
+        case 65:
+          return { desc: "Kuvvetli Sağanak", icon: "🌧️" };
         case 66:
-        case 67: return { desc: "Dondurucu Yağmur", icon: "🌧️" };
-        case 71: return { desc: "Hafif Kar Yağışlı", icon: "🌨️" };
-        case 73: return { desc: "Kar Yağışlı", icon: "🌨️" };
-        case 75: return { desc: "Yoğun Kar Yağışı", icon: "❄️" };
-        case 77: return { desc: "Kar Taneli", icon: "🌨️" };
+        case 67:
+          return { desc: "Dondurucu Yağmur", icon: "🌧️" };
+        case 71:
+          return { desc: "Hafif Kar Yağışlı", icon: "🌨️" };
+        case 73:
+          return { desc: "Kar Yağışlı", icon: "🌨️" };
+        case 75:
+          return { desc: "Yoğun Kar Yağışı", icon: "❄️" };
+        case 77:
+          return { desc: "Kar Taneli", icon: "🌨️" };
         case 80:
         case 81:
-        case 82: return { desc: "Yer Yer Sağanak", icon: "🌦️" };
+        case 82:
+          return { desc: "Yer Yer Sağanak", icon: "🌦️" };
         case 85:
-        case 86: return { desc: "Kar Sağanağı", icon: "🌨️" };
-        case 95: return { desc: "Gökgürültülü Fırtına", icon: "⛈️" };
+        case 86:
+          return { desc: "Kar Sağanağı", icon: "🌨️" };
+        case 95:
+          return { desc: "Gökgürültülü Fırtına", icon: "⛈️" };
         case 96:
-        case 99: return { desc: "Dolu ve Fırtına", icon: "⛈️" };
-        default: return { desc: "Açık / Sakin", icon: "🌤️" };
+        case 99:
+          return { desc: "Dolu ve Fırtına", icon: "⛈️" };
+        default:
+          return { desc: "Açık / Sakin", icon: "🌤️" };
       }
     }
 
+    // Rüzgâr açısına göre Türk denizci/halk yön isimleri
     function getTraditionalWindDirection(degree) {
       if (degree === undefined || degree === null) return "İmbat";
       const deg = (degree % 360 + 360) % 360;
@@ -1830,6 +1911,7 @@
       return "Karayel (KB)";
     }
 
+    // Çevrimdışı / Hızlı Başlangıç Yedek Simülasyonu
     const WEATHER_CONDITIONS_FALLBACK = [
       { desc: "Açık ve Güneşli", icon: "☀️", tempOffset: 2, humidity: 48, wind: "Poyraz" },
       { desc: "Az Bulutlu, Tatlı Esintili", icon: "🌤️", tempOffset: 1, humidity: 54, wind: "İmbat" },
@@ -1875,6 +1957,7 @@
       };
     }
 
+    // Canlı Hava Durumu Önbelleği (Gereksiz API isteklerini önlemek için)
     const weatherCache = {};
 
     async function fetchLiveWeather(cityKey) {
@@ -1895,6 +1978,7 @@
       return data;
     }
 
+    // Canlı Hava Durumu Modülünü Ekrana Çizme
     async function renderWeatherModule(date, cityKey) {
       const city = CITIES[cityKey] || CITIES.izmir;
       const titleEl = document.getElementById("weatherBoxCityTitle");
@@ -1907,6 +1991,7 @@
 
       if (titleEl) titleEl.textContent = `HAVA TAHMİNİ • ${city.name.toUpperCase()}`;
 
+      // Açık hava servisinden canlı veri çekmeyi dene
       try {
         if (sourceTagEl) sourceTagEl.textContent = "CANLI UYDU & AÇIK METEOROLOJİ BÜLTENİ";
 
@@ -1930,11 +2015,13 @@
 
           if (tbody && Array.isArray(liveData.daily.time)) {
             let rowsHtml = "";
+            // Takvimde seçilen tarihe göre sonraki 3 gün
             for (let i = 1; i <= 3; i++) {
               const forecastDate = new Date(date.getFullYear(), date.getMonth(), date.getDate() + i);
               const fDayName = DAYS_TR[forecastDate.getDay()];
               const fDateStr = `${forecastDate.getDate()} ${MONTHS_TR[forecastDate.getMonth()]}`;
 
+              // API daily listesinden eşleşen günü veya i indisini al
               const maxTemp = liveData.daily.temperature_2m_max[i] !== undefined
                 ? Math.round(liveData.daily.temperature_2m_max[i])
                 : (currentTemp + 1);
@@ -1960,6 +2047,7 @@
         if (sourceTagEl) sourceTagEl.textContent = "RASTHANE-İ ÂMİRE BÜLTENİ";
       }
 
+      // Canlı API gecikirse veya internet kısıtlıysa kesintisiz yedek model çalışır
       const fallbackCurrent = getFallbackWeather(date, cityKey, 0);
       if (iconEl) iconEl.textContent = fallbackCurrent.icon;
       if (tempEl) tempEl.textContent = `${fallbackCurrent.dayTemp}°C`;
@@ -2001,7 +2089,7 @@
 
     function renderCalendarSheet(date) {
       const year = date.getFullYear();
-      const monthIdx = date.getMonth();
+      const monthIdx = date.getMonth(); // 0..11
       const monthNum = monthIdx + 1;
       const day = date.getDate();
       const dayOfWeek = DAYS_TR[date.getDay()];
@@ -2012,27 +2100,32 @@
       const remainingDays = totalDaysInYear - doy;
       const seed = getSeedForDate(date);
 
+      // Mevsim etiketi
       let seasonName = "KIŞ MEVSİMİ";
       if (monthNum >= 3 && monthNum <= 5) seasonName = "İLKBAHAR MEVSİMİ";
       else if (monthNum >= 6 && monthNum <= 8) seasonName = "YAZ MEVSİMİ";
       else if (monthNum >= 9 && monthNum <= 11) seasonName = "SONBAHAR MEVSİMİ";
 
+      // 1. Üst bilgi ve Tarihler
       document.getElementById("dayOfYearInfo").textContent = `Yılın ${doy}. Günü • Kalan: ${remainingDays}`;
       document.getElementById("seasonBadge").textContent = seasonName;
       document.getElementById("hijriDateText").textContent = getHijriDate(date);
       document.getElementById("gregorianFullText").textContent = `${day} ${monthName} ${year}`;
       document.getElementById("rumiDateText").textContent = getRumiDate(date);
 
+      // 2. Orta Büyük Rakam ve Ay/Gün Başlıkları
       document.getElementById("monthBanner").textContent = `${monthName.toUpperCase()} ${year}`;
       document.getElementById("dayNumberGiant").textContent = day;
       document.getElementById("dayNameBanner").textContent = dayOfWeek.toUpperCase();
 
+      // 3. Sol & Sağ Yan Paneller (Halk Takvimi, Burç, Hızır/Kasım, Ay Hali)
       document.getElementById("hizirKasimText").textContent = getHizirKasimStatus(date);
       document.getElementById("zodiacText").textContent = getZodiacSign(monthNum, day);
       document.getElementById("moonPhaseText").textContent = getMoonPhaseName(date);
       document.getElementById("folkCalendarNote").textContent = `"${getFolkNoteForDate(monthNum, day)}"`;
       document.getElementById("seasonalProverbBox").textContent = `"${MONTHLY_PROVERBS[monthIdx]}"`;
 
+      // 4. Namaz Vakitleri
       const prayers = calculatePrayerTimes(date, currentCity);
       document.getElementById("prayerCityTitle").textContent = `${prayers.city.name.toUpperCase()} İÇİN NAMAZ VAKİTLERİ`;
       document.getElementById("timeImsak").textContent = prayers.imsak;
@@ -2048,6 +2141,7 @@
       const auspiciousList = ["Kuşluk Vakti", "Seher Vakti", "İkindi Sonrası", "Öğle Öncesi", "Sabah Erken Vakit"];
       document.getElementById("auspiciousTimeText").textContent = auspiciousList[seed % auspiciousList.length];
 
+      // 5. Günün Ayeti ve Günün Sözü
       const verse = VERSES[seed % VERSES.length];
       document.getElementById("dailyVerseText").textContent = `"${verse.text}"`;
       document.getElementById("dailyVerseSource").textContent = `— ${verse.source}`;
@@ -2056,6 +2150,7 @@
       document.getElementById("dailyQuoteText").textContent = `"${quote.text}"`;
       document.getElementById("dailyQuoteAuthor").textContent = `— ${quote.author}`;
 
+      // 6. Tarihte Bugün
       const mmddKey = `${String(monthNum).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       document.getElementById("historyDateBadge").textContent = `${day} ${monthName}`;
       const historyEvents = SPECIAL_HISTORY_BY_MMDD[mmddKey] || GENERAL_HISTORY_POOL[seed % GENERAL_HISTORY_POOL.length];
@@ -2064,15 +2159,18 @@
         `<li><span class="history-year">${day} ${monthName} ${item.year}:</span>${item.event}</li>`
       ).join("");
 
+      // 7. Osmanlıca Lügatçe
       const ottoman = OTTOMAN_WORDS[seed % OTTOMAN_WORDS.length];
       document.getElementById("ottomanScript").textContent = ottoman.script;
       document.getElementById("ottomanWord").textContent = ottoman.word;
       document.getElementById("ottomanMeaning").textContent = ottoman.meaning;
 
+      // 8. Günün Deyimi
       const idiom = IDIOMS[(seed * 5) % IDIOMS.length];
       document.getElementById("idiomTitle").textContent = idiom.title;
       document.getElementById("idiomMeaning").textContent = idiom.meaning;
 
+      // 9. Günün Manisi ve Bilmecesi
       const mani = MANIS[(seed * 7) % MANIS.length];
       document.getElementById("dailyMani").innerHTML = mani.replace(/\n/g, "<br>");
 
@@ -2084,27 +2182,33 @@
       riddleAnsEl.style.display = "none";
       riddleBtnEl.textContent = "Cevabı Göster";
 
+      // 10. Günün Fıkrası
       const joke = JOKES[seed % JOKES.length];
       document.getElementById("jokeTitleBadge").textContent = joke.title;
       document.getElementById("dailyJokeText").textContent = joke.text;
 
+      // 11. Pratik Bilgiler
       const tip = PRACTICAL_TIPS[(seed * 2) % PRACTICAL_TIPS.length];
       document.getElementById("practicalTitle").textContent = tip.title;
       document.getElementById("practicalText").textContent = tip.text;
 
+      // 12. Günün Menüsü (Yemeği)
       const menu = DAILY_MENUS[seed % DAILY_MENUS.length];
       document.getElementById("menuPills").innerHTML = menu.items.map(i => `<span class="menu-pill">${i}</span>`).join("");
       document.getElementById("menuRecipeTip").textContent = `Püf Noktası: ${menu.tip}`;
 
+      // 13. İsim Önerileri
       const names = NAME_SUGGESTIONS[(seed * 3) % NAME_SUGGESTIONS.length];
       document.getElementById("girlNameTitle").textContent = `Kız: ${names.girl}`;
       document.getElementById("girlNameMeaning").textContent = names.girlM;
       document.getElementById("boyNameTitle").textContent = `Erkek: ${names.boy}`;
       document.getElementById("boyNameMeaning").textContent = names.boyM;
 
+      // 14. Altbilgi Yaprak Numarası ve Tarih Seçici Senkronizasyonu
       document.getElementById("footerSerialNo").textContent = `Yaprak No: ${year} / ${doy}`;
       document.getElementById("datePicker").value = formatInputDate(date);
 
+      // 15. Nostaljik Hava Durumu Modülünü Güncelle
       renderWeatherModule(date, currentCity);
     }
 
@@ -2134,6 +2238,7 @@
       }
     }
 
+    // Bilmece cevabı aç/kapa
     document.getElementById("riddleToggleBtn").addEventListener("click", () => {
       const ans = document.getElementById("riddleAnswer");
       const btn = document.getElementById("riddleToggleBtn");
@@ -2142,6 +2247,7 @@
       btn.textContent = hidden ? "Cevabı Gizle" : "Cevabı Göster";
     });
 
+    // Önceki Gün
     document.getElementById("btnPrevDay").addEventListener("click", () => {
       currentSelectedDate = new Date(
         currentSelectedDate.getFullYear(),
@@ -2151,6 +2257,7 @@
       renderCalendarSheet(currentSelectedDate);
     });
 
+    // Sonraki Gün
     document.getElementById("btnNextDay").addEventListener("click", () => {
       currentSelectedDate = new Date(
         currentSelectedDate.getFullYear(),
@@ -2160,11 +2267,13 @@
       renderCalendarSheet(currentSelectedDate);
     });
 
+    // Bugüne Dön
     document.getElementById("btnToday").addEventListener("click", () => {
       currentSelectedDate = new Date();
       renderCalendarSheet(currentSelectedDate);
     });
 
+    // Tarih Seçici (Date Picker)
     document.getElementById("datePicker").addEventListener("change", (e) => {
       if (!e.target.value) return;
       const [y, m, d] = e.target.value.split("-").map(Number);
@@ -2172,11 +2281,13 @@
       renderCalendarSheet(currentSelectedDate);
     });
 
+    // Şehir Seçimi
     document.getElementById("citySelect").addEventListener("change", (e) => {
       currentCity = e.target.value;
       renderCalendarSheet(currentSelectedDate);
     });
 
+    // Klavye Sağ/Sol Ok Tuşları ile Gün Gezintisi
     window.addEventListener("keydown", (e) => {
       if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
       if (e.key === "ArrowRight") {
@@ -2186,9 +2297,150 @@
       }
     });
 
+    // İlk Yükleme: Sistemin Gerçek Tarihiyle Başlat
     updateClockHands();
     setInterval(updateClockHands, 1000);
     renderCalendarSheet(currentSelectedDate);
+
+    /*************************************************************************
+     * PWA (PROGRESSIVE WEB APP): İKON FALLBACK, MANIFEST & SERVICE WORKER
+     *************************************************************************/
+    (function initMaarifPWA() {
+      // Tek dosya halinde taşınma durumuna karşı gömülü yüksek çözünürlüklü Maarif SVG Simgesi
+      const INLINE_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+            <stop offset="0%" stop-color="#a81d18"/><stop offset="60%" stop-color="#7c120e"/><stop offset="100%" stop-color="#470806"/>
+          </radialGradient>
+          <linearGradient id="gf" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f5dfb0"/><stop offset="50%" stop-color="#c99e52"/><stop offset="100%" stop-color="#99712d"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#bg)"/>
+        <rect x="28" y="28" width="456" height="456" rx="68" fill="none" stroke="url(#gf)" stroke-width="10"/>
+        <rect x="44" y="44" width="424" height="424" rx="54" fill="none" stroke="#f5e7c6" stroke-width="2.5" stroke-opacity="0.75"/>
+        <rect x="114" y="64" width="284" height="42" rx="8" fill="#f3e6c8" stroke="url(#gf)" stroke-width="3"/>
+        <text x="256" y="92" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#7c120e" text-anchor="middle" letter-spacing="2">SAATLİ TAKVİM</text>
+        <circle cx="256" cy="248" r="120" fill="url(#gf)"/>
+        <circle cx="256" cy="248" r="109" fill="#fbf3e2" stroke="#1e1916" stroke-width="3"/>
+        <circle cx="256" cy="248" r="100" fill="none" stroke="#a81d18" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="256" y="180" font-family="Georgia,serif" font-weight="bold" font-size="22" fill="#1e1916" text-anchor="middle">12</text>
+        <text x="332" y="256" font-family="Georgia,serif" font-weight="bold" font-size="22" fill="#1e1916" text-anchor="middle">3</text>
+        <text x="256" y="330" font-family="Georgia,serif" font-weight="bold" font-size="22" fill="#1e1916" text-anchor="middle">6</text>
+        <text x="180" y="256" font-family="Georgia,serif" font-weight="bold" font-size="22" fill="#1e1916" text-anchor="middle">9</text>
+        <text x="256" y="214" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#a81d18" text-anchor="middle" letter-spacing="2">MAARİF</text>
+        <line x1="256" y1="248" x2="208" y2="218" stroke="#1e1916" stroke-width="7.5" stroke-linecap="round"/>
+        <line x1="256" y1="248" x2="316" y2="206" stroke="#1e1916" stroke-width="5" stroke-linecap="round"/>
+        <line x1="265" y1="234" x2="216" y2="312" stroke="#b51d18" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="256" cy="248" r="8" fill="#b51d18" stroke="#f5dfb0" stroke-width="2.5"/>
+        <rect x="92" y="390" width="328" height="58" rx="12" fill="#f3e6c8" stroke="url(#gf)" stroke-width="4"/>
+        <text x="256" y="428" font-family="Georgia,serif" font-size="31" font-weight="bold" fill="#7c120e" text-anchor="middle" letter-spacing="5">MAARİF</text>
+      </svg>`;
+
+      const svgDataUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(INLINE_ICON_SVG);
+
+      // SVG'den istenen boyutta PNG Data-URI üretici (iOS & tek-dosya manifest yedeği için)
+      function renderPngDataUri(size) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/png"));
+          };
+          img.onerror = () => resolve(svgDataUri);
+          img.src = svgDataUri;
+        });
+      }
+
+      // Harici manifest.json / ikon dosyalarına erişilemezse (ör. sadece index.html tek başına açıldıysa) inline Data-URI devreye girer
+      async function attachInlineFallbackManifest() {
+        const [png180, png192, png512] = await Promise.all([
+          renderPngDataUri(180),
+          renderPngDataUri(192),
+          renderPngDataUri(512)
+        ]);
+
+        const appleLink = document.getElementById("appleTouchIconLink");
+        if (appleLink) appleLink.href = png180;
+
+        const svgFav = document.getElementById("svgFaviconLink");
+        if (svgFav) svgFav.href = svgDataUri;
+
+        const inlineManifest = {
+          name: "Saatli Maarif Takvimi",
+          short_name: "Maarif Takvimi",
+          description: "Geleneksel Saatli Maarif Takvimi — Hicrî/Rûmî takvim, namaz vakitleri, canlı hava durumu ve kültür hazinesi.",
+          lang: "tr",
+          start_url: location.href.split("#")[0],
+          display: "standalone",
+          orientation: "portrait-primary",
+          background_color: "#2b2118",
+          theme_color: "#7c1310",
+          icons: [
+            { src: png192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" },
+            { src: svgDataUri, sizes: "any", type: "image/svg+xml", purpose: "any" }
+          ]
+        };
+
+        const manifestLink = document.getElementById("webManifestLink");
+        if (manifestLink) {
+          manifestLink.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(inlineManifest));
+        }
+      }
+
+      if (location.protocol === "file:") {
+        attachInlineFallbackManifest();
+      } else {
+        fetch("manifest.json", { method: "HEAD" })
+          .then((res) => { if (!res.ok) attachInlineFallbackManifest(); })
+          .catch(() => attachInlineFallbackManifest());
+      }
+
+      // Service Worker Kaydı (HTTPS veya localhost üzerinde tam çevrimdışı destek)
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.warn("Service Worker kaydı yapılamadı:", err);
+          });
+        });
+      }
+
+      // Android / Chrome "Ana Ekrana Ekle" (BeforeInstallPrompt) Desteği
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById("btnInstallApp");
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn) {
+          installBtn.style.display = "inline-flex";
+        }
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === "accepted") {
+            installBtn.style.display = "none";
+          }
+          deferredInstallPrompt = null;
+        });
+      }
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        if (installBtn) {
+          installBtn.style.display = "none";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
